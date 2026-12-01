@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/supervisor-panel.html", "destination": "/pages/supervisor.html", "permanent": true },
+    { "source": "/login", "destination": "/pages/login.html", "permanent": false }
+  ]
+}
