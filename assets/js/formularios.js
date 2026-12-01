@@ -151,6 +151,11 @@ class Formulario {
     if (o.data_recebimento && o.data_lancamento && o.data_lancamento < o.data_recebimento) {
       erros.push('Lançamento antes do recebimento'); marcar('data_lancamento', 'Antes do recebimento');
     }
+    // ano digitado errado (ex.: 20269) — o campo de data aceita até 6 dígitos
+    this.campos.filter(f => (f.tipo === 'dt' || f.tipo === 'date') && o[f.c]).forEach(f => {
+      const ano = f.tipo === 'dt' ? U.parseDT(o[f.c])?.getFullYear() : +String(o[f.c]).slice(0, 4);
+      if (!(ano >= 2020 && ano <= 2100)) { erros.push(`${f.l}: ano inválido`); marcar(f.c, 'Ano inválido'); }
+    });
     const futuro = Date.now() + 15 * 60000;
     this.campos.filter(f => f.tipo === 'dt' && o[f.c]).forEach(f => {
       if (U.parseDT(o[f.c]) > futuro) avisos.push(`${f.l} está no futuro (${U.fmtDT(o[f.c])})`);
