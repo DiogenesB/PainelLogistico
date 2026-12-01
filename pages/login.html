@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrar — Logística Simbiose Agro</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+</head>
+<body>
+<div class="login-screen">
+  <form class="login-box" id="form-login" novalidate>
+    <div class="brand">
+      <div class="brand-icon"><i class="fas fa-shipping-fast"></i></div>
+      <div><h1>Simbiose Agro</h1><p>Logística · Expedição &amp; Recebimento</p></div>
+    </div>
+    <h2>Entrar</h2>
+    <p class="sub">Use o e-mail e a senha fornecidos pelo administrador.</p>
+    <div class="field"><label for="email">E-mail</label>
+      <input type="email" id="email" autocomplete="username" placeholder="voce@simbioseagro.com.br" required></div>
+    <div class="field"><label for="senha">Senha</label>
+      <input type="password" id="senha" autocomplete="current-password" placeholder="••••••••" required></div>
+    <button class="btn btn-blue" id="btn-entrar" type="submit"><i class="fas fa-sign-in-alt"></i> Entrar</button>
+    <div class="login-msg err" id="msg" hidden></div>
+    <p class="sub" style="margin:18px 0 0;font-size:.72rem;text-align:center">Esqueceu a senha? Peça a um usuário master para redefinir.</p>
+  </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/core.js"></script>
+<script src="../assets/js/login.js"></script>
+</body>
+</html>

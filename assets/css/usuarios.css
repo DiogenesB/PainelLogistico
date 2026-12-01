@@ -1,0 +1,22 @@
+/* ============================================================================
+   USUÁRIOS (pages/usuarios.html) — só master
+   ============================================================================ */
+.busca-mini{padding:6px 10px;border:1.5px solid var(--gray-200);border-radius:var(--radius);font-size:.76rem;font-family:inherit;min-width:220px;height:30px}
+.busca-mini:focus{outline:none;border-color:var(--blue)}
+.req{color:var(--red)}
+.papeis-legenda{display:flex;gap:16px;flex-wrap:wrap;padding:8px 16px;font-size:.72rem;color:var(--gray-500);background:var(--gray-50);border-bottom:1px solid var(--gray-100)}
+.papeis-legenda b{color:var(--gray-700)}
+.papel-opcoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+.papel-op{border:1.5px solid var(--gray-200);border-radius:var(--radius);padding:10px 12px;cursor:pointer;display:flex;gap:10px;align-items:flex-start;transition:.15s}
+.papel-op:hover{border-color:var(--blue-b)}
+.papel-op input{margin-top:3px;accent-color:var(--blue)}
+.papel-op strong{font-size:.8rem;display:block}
+.papel-op small{font-size:.7rem;color:var(--gray-500);line-height:1.35;display:block}
+.papel-op:has(input:checked){border-color:var(--blue);background:var(--blue-l)}
+.switch{display:flex;align-items:center;gap:8px;cursor:pointer;height:34px;font-size:.8rem;text-transform:none;letter-spacing:0}
+.switch input{display:none}
+.switch span{width:38px;height:22px;border-radius:99px;background:var(--gray-300);position:relative;transition:.2s;flex-shrink:0}
+.switch span::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s;box-shadow:var(--shadow-sm)}
+.switch input:checked+span{background:var(--green)}
+.switch input:checked+span::after{left:19px}
+.voce{font-size:.6rem;background:var(--gray-800);color:#fff;padding:1px 6px;border-radius:99px;margin-left:6px;font-weight:700}

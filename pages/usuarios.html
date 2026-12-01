@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Usuários — Logística Simbiose Agro</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/usuarios.css">
+</head>
+<body>
+<header id="topbar"></header>
+
+<main class="main">
+  <div class="kpi-grid" id="kpi-usr"></div>
+
+  <div class="card" id="card-pendentes" hidden>
+    <div class="card-header"><h2><i class="fas fa-user-clock" style="color:var(--amber)"></i> Aguardando liberação</h2>
+      <span class="hint">Logins criados que ainda não têm acesso. Defina o papel e a filial e ative.</span></div>
+    <div class="tbl-scroll"><table class="data-table" id="tbl-pend"></table></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h2><i class="fas fa-users" style="color:var(--blue)"></i> Usuários</h2>
+      <div class="card-actions">
+        <input type="search" class="busca-mini" id="busca-usr" placeholder="Buscar nome, e-mail, filial…" aria-label="Buscar usuário">
+        <button class="btn btn-blue btn-sm" id="btn-novo"><i class="fas fa-user-plus"></i> Novo usuário</button>
+      </div>
+    </div>
+    <div class="papeis-legenda" id="papeis-legenda"></div>
+    <div class="tbl-scroll"><table class="data-table" id="tbl-usr"></table></div>
+    <div id="pag-usr"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h2><i class="fas fa-building" style="color:var(--teal)"></i> Filiais</h2>
+      <div class="card-actions">
+        <input type="text" class="busca-mini" id="nova-filial" placeholder="Nome da nova filial" aria-label="Nome da nova filial">
+        <button class="btn btn-teal btn-sm" id="btn-filial"><i class="fas fa-plus"></i> Adicionar</button>
+      </div>
+    </div>
+    <div class="tbl-scroll"><table class="data-table th-teal" id="tbl-fil"></table></div>
+  </div>
+</main>
+
+<!-- MODAL USUÁRIO -->
+<div class="modal-bg" id="m-usr">
+  <div class="modal md">
+    <div class="modal-hd"><h3 id="m-usr-titulo"><i class="fas fa-user"></i> Usuário</h3><button class="modal-x" data-fechar="m-usr" aria-label="Fechar">×</button></div>
+    <div class="modal-bd">
+      <div class="fgrid">
+        <div class="field span-2"><label for="u-nome">Nome</label><input type="text" id="u-nome" placeholder="Nome de quem vai usar"></div>
+        <div class="field span-2" id="u-email-wrap"><label for="u-email">E-mail (login)<span class="req">*</span></label><input type="email" id="u-email" placeholder="pessoa@simbioseagro.com.br"></div>
+        <div class="field span-2" id="u-senha-wrap"><label for="u-senha">Senha inicial<span class="req">*</span></label>
+          <div class="inline"><input type="text" id="u-senha" class="mono" autocomplete="off"><button type="button" class="btn-now" id="u-gerar">Gerar</button></div></div>
+        <div class="sdiv"><i class="fas fa-user-shield"></i> Acesso</div>
+        <div class="span-all papel-opcoes" id="u-papeis"></div>
+        <div class="field span-2" id="u-filial-wrap"><label for="u-filial">Filial<span class="req" id="u-filial-req">*</span></label><select id="u-filial"></select></div>
+        <div class="field" id="u-ativo-wrap"><label>Situação</label>
+          <label class="switch"><input type="checkbox" id="u-ativo"><span></span> <b id="u-ativo-txt">Ativo</b></label></div>
+        <div class="form-alert err" id="u-erro" hidden></div>
+      </div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn btn-ghost" data-fechar="m-usr">Cancelar</button>
+      <button class="btn btn-blue" id="u-salvar"><i class="fas fa-save"></i> Salvar</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/core.js"></script>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/usuarios.js"></script>
+</body>
+</html>
