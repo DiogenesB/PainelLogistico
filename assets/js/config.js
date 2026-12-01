@@ -47,9 +47,10 @@ window.CONFIG = {
     { campo: 'data_carregamento',      curto: 'Carr', nome: 'Carregamento' },
   ],
 
+  // Todos os papéis veem o Painel de todas as filiais (só leitura).
   PAPEIS: {
-    master:       { nome: 'Master',       desc: 'Vê e edita tudo, todas as filiais, gerencia usuários' },
+    master:       { nome: 'Master',       desc: 'Edita tudo em todas as filiais, gerencia usuários e filiais' },
     supervisor:   { nome: 'Supervisor',   desc: 'Lança e edita os dados da própria filial' },
-    visualizador: { nome: 'Visualizador', desc: 'Só consulta o painel (uma filial ou todas)' },
+    visualizador: { nome: 'Visualizador', desc: 'Só consulta o painel' },
   },
 };

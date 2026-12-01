@@ -27,17 +27,15 @@ const Painel = {
   async montarTopo() {
     const extra = U.$('topbar-extra');
     let html = '';
-    if (Auth.filialFixa) {
-      this.filial = Auth.filialFixa;
-    } else {
-      const filiais = await Auth.filiais();
-      const salva = localStorage.getItem('painel.filial') || '';
-      this.filial = filiais.includes(salva) ? salva : null;
-      html += `<select class="top-select" id="sel-filial" aria-label="Filial">
-        <option value="">Todas as filiais</option>
-        ${filiais.map(f => `<option value="${U.esc(f)}" ${f === this.filial ? 'selected' : ''}>${U.esc(f)}</option>`).join('')}
-      </select>`;
-    }
+    // Todos veem todas as filiais. Na 1ª visita abre na filial do próprio usuário.
+    const filiais = await Auth.filiais();
+    const salva = localStorage.getItem('painel.filial');
+    this.filial = salva === null ? (filiais.includes(Auth.filialPadrao) ? Auth.filialPadrao : null)
+                : (filiais.includes(salva) ? salva : null);
+    html += `<select class="top-select" id="sel-filial" aria-label="Filial">
+      <option value="">Todas as filiais</option>
+      ${filiais.map(f => `<option value="${U.esc(f)}" ${f === this.filial ? 'selected' : ''}>${U.esc(f)}</option>`).join('')}
+    </select>`;
     const pSalvo = localStorage.getItem('painel.periodo');
     if (pSalvo !== null && [30, 90, 180, 365, 0].includes(+pSalvo)) this.periodo = +pSalvo;
     html += `<select class="top-select" id="sel-periodo" aria-label="Período">

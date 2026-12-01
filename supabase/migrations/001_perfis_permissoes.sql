@@ -25,9 +25,10 @@ on conflict (nome) do nothing;
 
 -- ---------------------------------------------------------------------------
 -- 2. PERFIS — quem é quem
---    papel: master       → vê e edita tudo, todas as filiais, gerencia usuários
+--    Todo usuário ativo VÊ o painel de todas as filiais. O papel define o resto:
+--    papel: master       → edita tudo, todas as filiais, gerencia usuários e filiais
 --           supervisor   → lança e edita só a própria filial
---           visualizador → só vê o painel (da filial dele, ou de todas se filial vazia)
+--           visualizador → só consulta o painel
 --    Pode haver quantos masters quiser.
 -- ---------------------------------------------------------------------------
 create table if not exists public.perfis (
@@ -108,15 +109,11 @@ returns boolean language sql stable security definer set search_path = public as
   select exists (select 1 from perfis where id = auth.uid() and ativo and papel = 'master');
 $$;
 
+-- Leitura: qualquer usuário ATIVO vê o painel de todas as filiais.
+-- (Escrita continua restrita à própria filial — ver pode_editar_filial.)
 create or replace function public.pode_ver_filial(f text)
 returns boolean language sql stable security definer set search_path = public as $$
-  select exists (
-    select 1 from perfis p
-    where p.id = auth.uid() and p.ativo
-      and (p.papel = 'master'
-           or (p.papel = 'visualizador' and p.filial is null)
-           or p.filial = f)
-  );
+  select exists (select 1 from perfis p where p.id = auth.uid() and p.ativo);
 $$;
 
 create or replace function public.pode_editar_filial(f text)

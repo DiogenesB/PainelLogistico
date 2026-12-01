@@ -26,13 +26,15 @@ supabase/
 
 ## Perfis de acesso
 
+**Todo usuário com login vê o Painel de todas as filiais** (só leitura). O papel define o que mais ele pode fazer:
+
 | Papel | O que faz |
 |---|---|
-| **Master** | Vê e edita tudo, de todas as filiais. Gerencia usuários e filiais. **Pode haver vários.** O sistema não deixa remover o último master. |
+| **Master** | Edita tudo, de todas as filiais. Lança em qualquer filial e gerencia usuários e filiais. **Pode haver vários.** O sistema não deixa remover o último master. |
 | **Supervisor** | Lança e edita os dados **só da própria filial**. No histórico, só altera os campos de erro. |
-| **Visualizador** | Só consulta o painel: de uma filial, ou de todas se ficar sem filial (ex.: diretoria). |
+| **Visualizador** | Só consulta o painel. |
 
-As permissões são garantidas **no banco** (RLS), não só na tela. Mesmo mexendo no navegador, ninguém lê nem altera dados de outra filial.
+As permissões são garantidas **no banco** (RLS), não só na tela. Mesmo mexendo no navegador, ninguém altera dados de outra filial, e quem não tem login não vê nada.
 
 ## Como colocar no ar (uma vez)
 

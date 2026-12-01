@@ -53,7 +53,7 @@ const Usr = {
       <button class="icon-btn" data-acao="editar" data-id="${r.id}" title="Editar acesso" aria-label="Editar"><i class="fas fa-pencil-alt"></i></button>
       <button class="icon-btn" data-acao="senha" data-id="${r.id}" title="Redefinir senha" aria-label="Redefinir senha"><i class="fas fa-key"></i></button></div>`;
     const nome = r => `<strong>${U.cel(r.nome)}</strong>${r.id === Auth.user.id ? '<span class="voce">VOCÊ</span>' : ''}`;
-    const filial = r => r.papel === 'master' ? 'Todas' : (r.filial || (r.papel === 'visualizador' ? 'Todas' : ''));
+    const filial = r => r.papel === 'master' ? 'Todas' : (r.filial || '');
     const colunas = [
       { titulo: 'Nome', valor: r => r.nome, html: nome }, { titulo: 'E-mail', valor: r => r.email },
       { titulo: 'Papel', ordem: r => r.papel, html: papel }, { titulo: 'Filial', valor: filial },
@@ -117,7 +117,7 @@ const Usr = {
     const papel = this._papel();
     U.$('u-filial-wrap').hidden = papel === 'master';
     U.$('u-filial-req').hidden = papel !== 'supervisor';
-    U.$('u-filial').options[0].text = papel === 'visualizador' ? 'Todas as filiais' : '—';
+    U.$('u-filial').options[0].text = '—';
   },
 
   gerarSenha() {

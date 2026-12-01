@@ -12,8 +12,8 @@ const Auth = {
 
   get ehMaster()      { return this.perfil?.papel === 'master'; },
   get ehSupervisor()  { return this.perfil?.papel === 'supervisor'; },
-  /** null = todas as filiais */
-  get filialFixa()    { return this.ehMaster ? null : (this.perfil?.filial || null); },
+  /** filial do usuário (null para master / sem filial) */
+  get filialPadrao()  { return this.ehMaster ? null : (this.perfil?.filial || null); },
   get podeLancar()    { return this.ehMaster || this.ehSupervisor; },
 
   /**
