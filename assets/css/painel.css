@@ -1,0 +1,21 @@
+/* ============================================================================
+   PAINEL (index.html) — estilos específicos
+   ============================================================================ */
+.top-select{padding:6px 28px 6px 10px;border:1.5px solid var(--gray-200);border-radius:var(--radius);font-size:.76rem;font-family:inherit;color:var(--gray-800);background:var(--white);appearance:none;cursor:pointer;max-width:260px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;background-size:11px}
+.top-select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+.atualizado{font-size:.66rem;color:var(--gray-400);white-space:nowrap}
+
+/* Análises */
+.ana-intro{font-size:.78rem;color:var(--gray-500);margin-bottom:14px}
+.ana-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(520px,1fr));gap:16px}
+.ana-grid .card{margin-bottom:0}
+.ana-grid .tbl-scroll{max-height:420px}
+.ana-grid .data-table tbody td{max-width:260px}
+.barra{display:flex;align-items:center;gap:8px;min-width:140px}
+.barra-trilho{flex:1;height:8px;background:var(--gray-100);border-radius:4px;overflow:hidden}
+.barra-fill{height:100%;background:var(--bc,var(--blue));border-radius:0 4px 4px 0}
+.barra-txt{font-variant-numeric:tabular-nums;min-width:46px;text-align:right;color:var(--gray-800);font-weight:600}
+
+@media(max-width:1100px){.topbar-right .atualizado{display:none}}
+@media(max-width:768px){.ana-grid{grid-template-columns:1fr}.top-select{max-width:none;flex:1}}

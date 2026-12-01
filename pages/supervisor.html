@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lançamentos — Logística Simbiose Agro</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/supervisor.css">
+</head>
+<body>
+<header id="topbar"></header>
+
+<div class="tabs-nav" role="tablist">
+  <button class="tab-btn active" data-tab="exp"><i class="fas fa-truck-loading"></i> Expedição <span class="tbadge" id="bdg-exp">0</span></button>
+  <button class="tab-btn is-teal" data-tab="rec"><i class="fas fa-dolly"></i> Recebimento <span class="tbadge" id="bdg-rec">0</span></button>
+  <button class="tab-btn" data-tab="expH"><i class="fas fa-history"></i> Histórico expedição</button>
+  <button class="tab-btn is-teal" data-tab="recH"><i class="fas fa-history"></i> Histórico recebimento</button>
+</div>
+
+<main class="main">
+  <div class="aviso-filial" id="aviso-filial" hidden>
+    <i class="fas fa-building"></i> Você é <strong>master</strong>: escolha no topo a filial em que vai lançar.
+  </div>
+
+  <!-- ═════════ EXPEDIÇÃO ═════════ -->
+  <section class="panel active" id="panel-exp">
+    <div class="card">
+      <div class="card-header">
+        <h2><i class="fas fa-plus-circle" style="color:var(--blue)"></i> Novo carregamento</h2>
+        <div class="card-actions">
+          <button class="btn btn-ghost btn-sm" data-importar="exp"><i class="fas fa-file-import"></i> Importar planilha</button>
+          <button class="btn btn-ghost btn-sm" data-recolher="exp" title="Mostrar/ocultar formulário"><i class="fas fa-chevron-up"></i></button>
+        </div>
+      </div>
+      <div class="card-body" id="corpo-novo-exp">
+        <form id="form-exp" novalidate></form>
+        <div class="form-footer">
+          <span class="hint"><span class="req">*</span> obrigatório · as datas podem ser preenchidas depois, direto na lista</span>
+          <div class="card-actions">
+            <button class="btn btn-ghost" data-limpar-form="exp"><i class="fas fa-undo"></i> Limpar</button>
+            <button class="btn btn-blue" data-salvar="exp"><i class="fas fa-save"></i> Salvar pedido</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2><i class="fas fa-list" style="color:var(--blue)"></i> Pedidos em andamento</h2>
+        <div class="card-actions">
+          <input type="search" class="busca-mini" id="busca-exp" placeholder="Buscar pedido, cliente…" aria-label="Buscar pedido">
+          <span class="live" id="live"><span class="live-dot"></span> Tempo real</span>
+        </div>
+      </div>
+      <div class="dica"><i class="fas fa-hand-pointer"></i> Clique numa etapa <span class="etapa" style="cursor:default">Sep▶</span> para marcar a hora atual. Quando o carregamento é marcado, o botão <i class="fas fa-flag-checkered"></i> fica verde para finalizar.</div>
+      <div class="tbl-scroll"><table class="data-table" id="tbl-exp"></table></div>
+      <div id="pag-exp"></div>
+    </div>
+  </section>
+
+  <!-- ═════════ RECEBIMENTO ═════════ -->
+  <section class="panel" id="panel-rec">
+    <div class="card">
+      <div class="card-header">
+        <h2><i class="fas fa-plus-circle" style="color:var(--teal)"></i> Nova nota de recebimento</h2>
+        <div class="card-actions">
+          <button class="btn btn-ghost btn-sm" data-importar="rec"><i class="fas fa-file-import"></i> Importar planilha</button>
+          <button class="btn btn-ghost btn-sm" data-recolher="rec" title="Mostrar/ocultar formulário"><i class="fas fa-chevron-up"></i></button>
+        </div>
+      </div>
+      <div class="card-body teal" id="corpo-novo-rec">
+        <form id="form-rec" novalidate></form>
+        <div class="form-footer">
+          <span class="hint"><span class="req">*</span> obrigatório</span>
+          <div class="card-actions">
+            <button class="btn btn-ghost" data-limpar-form="rec"><i class="fas fa-undo"></i> Limpar</button>
+            <button class="btn btn-teal" data-salvar="rec"><i class="fas fa-save"></i> Salvar nota</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2><i class="fas fa-list" style="color:var(--teal)"></i> Notas em andamento</h2>
+        <input type="search" class="busca-mini" id="busca-rec" placeholder="Buscar NF, cliente…" aria-label="Buscar nota">
+      </div>
+      <div class="dica"><i class="fas fa-hand-pointer"></i> Use <strong>Lançar hoje</strong> para registrar o lançamento com um clique e depois <i class="fas fa-check-circle"></i> para finalizar.</div>
+      <div class="tbl-scroll"><table class="data-table th-teal" id="tbl-rec"></table></div>
+      <div id="pag-rec"></div>
+    </div>
+  </section>
+
+  <!-- ═════════ HISTÓRICO EXPEDIÇÃO ═════════ -->
+  <section class="panel" id="panel-expH">
+    <div class="filter-bar"><div class="filter-row">
+      <div class="field"><label for="h-exp-de">De</label><input type="date" id="h-exp-de"></div>
+      <div class="field"><label for="h-exp-ate">Até</label><input type="date" id="h-exp-ate"></div>
+      <div class="field" style="min-width:240px"><label for="h-exp-busca">Buscar</label><input type="search" id="h-exp-busca" placeholder="Pedido, cliente, transportadora…"></div>
+      <div class="card-actions" style="align-self:flex-end">
+        <button class="btn btn-ghost" data-hlimpar="exp"><i class="fas fa-undo"></i> Últimos 30 dias</button>
+        <button class="btn btn-green" data-hcsv="exp"><i class="fas fa-file-csv"></i> CSV</button>
+      </div>
+    </div></div>
+    <div class="kpi-grid" id="kpi-expH"></div>
+    <div class="card">
+      <div class="card-header"><h2><i class="fas fa-history" style="color:var(--blue)"></i> Carregamentos finalizados</h2><span class="hint" id="hint-expH"></span></div>
+      <div class="tbl-scroll"><table class="data-table" id="tbl-expH"></table></div>
+      <div id="pag-expH"></div>
+    </div>
+  </section>
+
+  <!-- ═════════ HISTÓRICO RECEBIMENTO ═════════ -->
+  <section class="panel" id="panel-recH">
+    <div class="filter-bar"><div class="filter-row">
+      <div class="field"><label for="h-rec-de">De</label><input type="date" id="h-rec-de"></div>
+      <div class="field"><label for="h-rec-ate">Até</label><input type="date" id="h-rec-ate"></div>
+      <div class="field" style="min-width:240px"><label for="h-rec-busca">Buscar</label><input type="search" id="h-rec-busca" placeholder="NF, cliente, transportadora…"></div>
+      <div class="card-actions" style="align-self:flex-end">
+        <button class="btn btn-ghost" data-hlimpar="rec"><i class="fas fa-undo"></i> Últimos 30 dias</button>
+        <button class="btn btn-teal" data-hcsv="rec"><i class="fas fa-file-csv"></i> CSV</button>
+      </div>
+    </div></div>
+    <div class="kpi-grid" id="kpi-recH"></div>
+    <div class="card">
+      <div class="card-header"><h2><i class="fas fa-history" style="color:var(--teal)"></i> Notas finalizadas</h2><span class="hint" id="hint-recH"></span></div>
+      <div class="tbl-scroll"><table class="data-table th-teal" id="tbl-recH"></table></div>
+      <div id="pag-recH"></div>
+    </div>
+  </section>
+</main>
+
+<!-- sugestões de preenchimento (autocomplete) -->
+<datalist id="dl-cliente"></datalist><datalist id="dl-cidade"></datalist>
+<datalist id="dl-transportadora"></datalist><datalist id="dl-cliente_filial"></datalist><datalist id="dl-armazem"></datalist>
+
+<!-- MODAL EDITAR -->
+<div class="modal-bg" id="m-editar">
+  <div class="modal lg">
+    <div class="modal-hd"><h3 id="m-editar-titulo"><i class="fas fa-edit"></i> Editar</h3><button class="modal-x" data-fechar="m-editar" aria-label="Fechar">×</button></div>
+    <div class="modal-bd"><div class="form-info" id="m-editar-info" hidden></div><form id="form-editar" novalidate></form></div>
+    <div class="modal-ft">
+      <button class="btn btn-ghost" data-fechar="m-editar">Cancelar</button>
+      <button class="btn btn-blue" id="m-editar-salvar"><i class="fas fa-save"></i> Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL IMPORTAR -->
+<div class="modal-bg" id="m-importar">
+  <div class="modal lg">
+    <div class="modal-hd"><h3><i class="fas fa-file-import" style="color:var(--blue)"></i> <span id="imp-titulo">Importar planilha</span></h3><button class="modal-x" data-fechar="m-importar" aria-label="Fechar">×</button></div>
+    <div class="modal-bd">
+      <div class="imp-passos">
+        <div class="imp-passo"><span>1</span><div><strong>Exporte do sistema (ERP) ou monte a planilha</strong><p>Excel (.xlsx), CSV, ou copie as linhas do Excel e cole abaixo. A 1ª linha precisa ser o cabeçalho.
+          <a href="#" id="imp-modelo">Baixar planilha modelo</a></p></div></div>
+        <div class="imp-passo"><span>2</span><div><strong>Envie o arquivo ou cole</strong>
+          <div class="imp-entrada">
+            <label class="imp-arquivo"><i class="fas fa-file-excel"></i> <span id="imp-arquivo-nome">Escolher arquivo…</span><input type="file" id="imp-arquivo" accept=".xlsx,.xls,.csv,.txt" hidden></label>
+            <textarea id="imp-colar" placeholder="…ou cole aqui (Ctrl+V) as linhas copiadas do Excel, com o cabeçalho"></textarea>
+          </div></div></div>
+        <div class="imp-passo"><span>3</span><div><strong>Confira e importe</strong><p>Linhas com problema ou já cadastradas são ignoradas.</p></div></div>
+      </div>
+      <div id="imp-mapa"></div>
+      <div id="imp-previa"></div>
+    </div>
+    <div class="modal-ft">
+      <span class="imp-resumo" id="imp-resumo"></span>
+      <button class="btn btn-ghost" data-fechar="m-importar">Cancelar</button>
+      <button class="btn btn-blue" id="imp-confirmar" disabled><i class="fas fa-upload"></i> Importar</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/core.js"></script>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/dados.js"></script>
+<script src="../assets/js/formularios.js"></script>
+<script src="../assets/js/supervisor.js"></script>
+</body>
+</html>
